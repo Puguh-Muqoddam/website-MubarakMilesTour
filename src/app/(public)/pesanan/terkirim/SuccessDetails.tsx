@@ -14,6 +14,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SITE, formatRupiah } from "@/lib/site";
 import { WHEELCHAIR_FEE_PER_UNIT } from "@/server/booking/config";
 import { formatBookingCodeDisplay } from "@/server/booking/code";
+import { resolveFleetRecommendation } from "@/server/booking/rules";
 import { formatDateId } from "@/server/booking/whatsapp";
 
 type SuccessState = Extract<BookingActionState, { status: "success" }>;
@@ -130,7 +131,12 @@ export function SuccessDetails({
                 ],
                 [
                   "Rekomendasi Armada",
-                  `${data.recommendedBusCount} Unit Bus Pariwisata Resmi (SPIONAM & BLUE)`,
+                  `${
+                    data.recommendedFleetLabel ??
+                    data.summary.fleetLabel ??
+                    resolveFleetRecommendation(data.summary.participantCount)
+                      .label
+                  } (Resmi SPIONAM & BLUE)`,
                 ],
                 [
                   "Harga Satuan All-In",

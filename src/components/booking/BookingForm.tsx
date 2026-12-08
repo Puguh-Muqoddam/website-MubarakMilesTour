@@ -291,14 +291,10 @@ export function BookingForm({
           )}
 
           <div className="flex items-center justify-between gap-4">
-            <dt className="text-cream/75">Estimasi Armada Bus</dt>
-            <dd className="inline-flex items-center gap-1.5 font-bold text-gold">
-              <Bus className="h-4 w-4" />
-              <span>
-                {pricing
-                  ? `${pricing.recommendedBusCount} Unit Bus Pariwisata`
-                  : "-"}
-              </span>
+            <dt className="text-cream/75">Estimasi Armada</dt>
+            <dd className="inline-flex items-center gap-1.5 text-right font-bold text-gold">
+              <Bus className="h-4 w-4 shrink-0" />
+              <span>{pricing ? pricing.fleet.label : "-"}</span>
             </dd>
           </div>
 
@@ -526,9 +522,11 @@ export function BookingForm({
             3. Estimasi Jumlah Jamaah &amp; Fasilitas Ramah Lansia
           </h4>
           <p className="mt-0.5 text-xs text-muted">
-            Kapasitas 1 bus pariwisata berkisar 20–45 jamaah (ideal 40 kursi).
-            Tersedia 2 tabung oksigen Oxycan, dan opsi tambahan kursi roda lipat
-            dikenakan Rp62.500/unit (normal 0).
+            Rentang pemesanan 14–45 jamaah (14: 1 Toyota HiAce Premio · 15–19: 1
+            Isuzu Elf Long · 20–28: 2 Toyota HiAce Premio · 29–39: 2 Isuzu Elf
+            Long · 40–45: 1 Bus Pariwisata). Tersedia 2 tabung oksigen Oxycan,
+            dan opsi tambahan kursi roda lipat dikenakan Rp62.500/unit (normal
+            0).
           </p>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -542,7 +540,7 @@ export function BookingForm({
                 type="number"
                 inputMode="numeric"
                 required
-                min={pkg?.minParticipants ?? 20}
+                min={pkg?.minParticipants ?? 14}
                 max={pkg?.maxParticipants ?? 45}
                 value={Number.isNaN(participantCount) ? "" : participantCount}
                 onChange={(e) => {

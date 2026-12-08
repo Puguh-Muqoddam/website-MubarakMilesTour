@@ -33,6 +33,7 @@ export type BookingActionState =
       summary: GroupBookingWhatsappSummary;
       deadlines: ContractDeadlines;
       recommendedBusCount: number;
+      recommendedFleetLabel: string;
       whatsappUrl: string;
     };
 
@@ -166,6 +167,7 @@ export async function submitGroupBooking(
       summary: result.summary,
       deadlines: result.deadlines,
       recommendedBusCount: result.recommendedBusCount,
+      recommendedFleetLabel: result.recommendedFleetLabel,
       whatsappUrl,
     };
   } catch (e) {

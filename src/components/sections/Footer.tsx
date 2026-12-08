@@ -127,7 +127,9 @@ export function Footer({ whatsapp }: { whatsapp: string }) {
         <div>
           <Eyebrow tone="dark">Ketentuan Rombongan B2B</Eyebrow>
           <ul className="mt-4 space-y-2.5 text-sm text-cream/85">
-            <li>• Kapasitas ideal 40 jamaah/bus (rentang 20–45 kursi)</li>
+            <li>
+              • Kapasitas rombongan 14–45 jamaah (HiAce Premio / Elf Long / Bus)
+            </li>
             <li>• Ikatan kerja sama resmi dengan MOU bermaterai</li>
             <li>• Down Payment (DP) 50% maksimal H-30 keberangkatan</li>
             <li>• Pelunasan 50% maksimal H-14 keberangkatan</li>

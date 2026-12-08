@@ -9,6 +9,7 @@ import {
   computeTotal,
   daysBetween,
   parseDateOnly,
+  resolveFleetRecommendation,
   resolveUnitPrice,
   todayInJakarta,
   validateDepartDate,
@@ -159,11 +160,19 @@ describe("validateParticipantsAndSpecialNeeds & perhitungan kontrak B2B", () => 
   const pkgReguler = {
     priceNormalPerPax: 1_499_000,
     pricePromoPerPax: 1_399_000,
-    minParticipants: 20,
+    minParticipants: 14,
     maxParticipants: 45,
   };
 
-  it("memvalidasi rentang jamaah (20-45) serta jumlah lansia dan kursi roda", () => {
+  it("memvalidasi rentang jamaah (14-45) serta jumlah lansia dan kursi roda", () => {
+    expect(
+      validateParticipantsAndSpecialNeeds(pkgReguler, {
+        participantCount: 14,
+        elderlyCount: 2,
+        wheelchairCount: 0,
+      }),
+    ).toEqual({ ok: true });
+
     expect(
       validateParticipantsAndSpecialNeeds(pkgReguler, {
         participantCount: 40,
@@ -174,7 +183,7 @@ describe("validateParticipantsAndSpecialNeeds & perhitungan kontrak B2B", () => 
 
     expect(
       validateParticipantsAndSpecialNeeds(pkgReguler, {
-        participantCount: 19,
+        participantCount: 13,
         elderlyCount: 0,
         wheelchairCount: 0,
       }),
@@ -205,6 +214,38 @@ describe("validateParticipantsAndSpecialNeeds & perhitungan kontrak B2B", () => 
     ).toEqual({ ok: false, error: "WHEELCHAIR_COUNT_INVALID" });
   });
 
+  it("menentukan jenis & jumlah armada otomatis berdasarkan rentang jumlah jamaah", () => {
+    expect(resolveFleetRecommendation(14)).toEqual({
+      vehicleType: "HIACE_PREMIO",
+      unitCount: 1,
+      vehicleName: "Toyota HiAce Premio",
+      label: "1 Unit Toyota HiAce Premio",
+    });
+    expect(resolveFleetRecommendation(15).label).toBe("1 Unit Isuzu Elf Long");
+    expect(resolveFleetRecommendation(19).label).toBe("1 Unit Isuzu Elf Long");
+    expect(resolveFleetRecommendation(20)).toEqual({
+      vehicleType: "HIACE_PREMIO",
+      unitCount: 2,
+      vehicleName: "Toyota HiAce Premio",
+      label: "2 Unit Toyota HiAce Premio",
+    });
+    expect(resolveFleetRecommendation(28).label).toBe("2 Unit Toyota HiAce Premio");
+    expect(resolveFleetRecommendation(29)).toEqual({
+      vehicleType: "ELF_LONG",
+      unitCount: 2,
+      vehicleName: "Isuzu Elf Long",
+      label: "2 Unit Isuzu Elf Long",
+    });
+    expect(resolveFleetRecommendation(39).label).toBe("2 Unit Isuzu Elf Long");
+    expect(resolveFleetRecommendation(40)).toEqual({
+      vehicleType: "BUS_PARIWISATA",
+      unitCount: 1,
+      vehicleName: "Bus Pariwisata",
+      label: "1 Unit Bus Pariwisata",
+    });
+    expect(resolveFleetRecommendation(45).label).toBe("1 Unit Bus Pariwisata");
+  });
+
   it("menghitung harga kontrak 40 jamaah (Rp55.960.000) & DP 50% (Rp27.980.000) secara akurat sesuai PPBI §6.5", () => {
     expect(resolveUnitPrice(pkgReguler)).toBe(1_399_000);
     const pricing = computeGroupContractPricing(pkgReguler, 40, 0);
@@ -218,12 +259,19 @@ describe("validateParticipantsAndSpecialNeeds & perhitungan kontrak B2B", () => 
       estimatedDpAmount: 27_980_000,
       estimatedRemainingAmount: 27_980_000,
       recommendedBusCount: 1,
+      fleet: {
+        vehicleType: "BUS_PARIWISATA",
+        unitCount: 1,
+        vehicleName: "Bus Pariwisata",
+        label: "1 Unit Bus Pariwisata",
+      },
     });
   });
 
-  it("menambahkan biaya Rp62.500/unit kursi roda dan menghitung 45 jamaah tetap sebagai 1 bus", () => {
+  it("menambahkan biaya Rp62.500/unit kursi roda dan menghitung armada sesuai jumlah jamaah", () => {
     const pricing = computeGroupContractPricing(pkgReguler, 45, 1);
     expect(pricing.recommendedBusCount).toBe(1);
+    expect(pricing.fleet.label).toBe("1 Unit Bus Pariwisata");
     expect(pricing.wheelchairFee).toBe(62_500);
     expect(pricing.estimatedTotalPrice).toBe(1_399_000 * 45 + 62_500);
     expect(pricing.estimatedDpAmount).toBe(31_509_000);
@@ -232,6 +280,8 @@ describe("validateParticipantsAndSpecialNeeds & perhitungan kontrak B2B", () => 
     );
 
     const twoWheelchairs = computeGroupContractPricing(pkgReguler, 20, 2);
+    expect(twoWheelchairs.fleet.label).toBe("2 Unit Toyota HiAce Premio");
+    expect(twoWheelchairs.recommendedBusCount).toBe(2);
     expect(twoWheelchairs.wheelchairFee).toBe(125_000);
     expect(twoWheelchairs.estimatedTotalPrice).toBe(1_399_000 * 20 + 125_000);
   });

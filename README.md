@@ -42,7 +42,9 @@ npm run db:seed      # jalankan seed data idempoten ke database
 ├── AGENTS.md                  # Aturan wajib AI agent (keamanan, bisnis, desain)
 ├── DEPLOY.md                  # Panduan lengkap deploy ke Cloudflare Workers + Supabase Hyperdrive
 ├── colpal.md                  # Panduan palet warna resmi & tipografi Mubarak Miles Tour
-├── implementation_plan.md     # Rencana implementasi lengkap (Tahap 1 s.d. Tahap 7)
+├── implementation_plan.md     # Rencana implementasi teknis website (Tahap 1 s.d. Tahap 7)
+├── implementationplan.md      # Rencana implementasi Laporan Akhir PPBI (BAB I s.d. BAB XI + Lampiran untuk .docx)
+├── Kerjaan/                   # Dokumen referensi PDF laporan PPBI, implementationplan.md, & hasil akhir LAPORAN AKHIR_MUBARAK MILES TOUR_TJUAN GROUP (26).docx
 ├── progres.md                 # Catatan progres pengerjaan per sesi
 ├── README.md                  # Dokumentasi dan peta struktur proyek
 ├── next.config.ts             # Security headers (CSP) & konfigurasi OpenNext
@@ -54,7 +56,8 @@ npm run db:seed      # jalankan seed data idempoten ke database
 │   ├── seed.ts                # Seed idempoten (2 paket, 2 slot, 12 destinasi, 6 FAQ)
 │   └── manual/
 │       ├── 00-setup-database-baru.sql # Skrip SQL lengkap: DDL, CHECK, RLS Zero-Trust, & seed
-│       └── 01-update-kuota-dan-kursi-roda.sql # Migrasi kuota 1 bus, maks 45 jamaah, & constraint kursi roda Rp62.500
+│       ├── 01-update-kuota-dan-kursi-roda.sql # Migrasi kuota 1 bus, maks 45 jamaah, & constraint kursi roda Rp62.500
+│       └── 02-update-minimal-14-dan-armada.sql # Migrasi batas minimal 14 jamaah & FAQ pemetaan armada HiAce/Elf/Bus
 ├── public/
 │   └── images/
 │       ├── logo.png           # Logo resmi Mubarak Miles Tour

@@ -174,6 +174,7 @@ describe("buildWhatsappMessage & buildWhatsappUrl", () => {
       elderlyCount: 12,
       wheelchairCount: 1,
       wheelchairFee: 62_500,
+      fleetLabel: "1 Unit Bus Pariwisata",
       unitPrice: 1_399_000,
       estimatedTotalPrice: 56_022_500,
       estimatedDpAmount: 28_012_000,
@@ -188,6 +189,7 @@ describe("buildWhatsappMessage & buildWhatsappUrl", () => {
     expect(msg).toContain("Kode Penawaran: MMT-7K4P9X2A");
     expect(msg).toContain("Majelis Taklim Al-Hidayah Wonokromo");
     expect(msg).toContain("Lansia: 12 orang, Kursi Roda: 1 unit");
+    expect(msg).toContain("Estimasi Armada: 1 Unit Bus Pariwisata");
     expect(msg).toContain("Tambahan Kursi Roda");
     expect(msg).toContain("MOU");
 

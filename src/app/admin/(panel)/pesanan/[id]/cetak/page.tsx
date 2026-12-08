@@ -5,12 +5,12 @@ import { formatRupiah, SITE } from "@/lib/site";
 import { requireAdminPage } from "@/server/auth/admin";
 import { formatBookingCodeDisplay } from "@/server/booking/code";
 import {
-  MAX_BUS_CAPACITY,
   ORGANIZATION_TYPE_LABELS,
   ORIGIN_REGION_LABELS,
   PAYMENT_TYPE_LABELS,
 } from "@/server/booking/config";
 import { computeContractDeadlines, formatDateOnly } from "@/server/booking/dates";
+import { resolveFleetRecommendation } from "@/server/booking/rules";
 import { canPrintDocument, STATUS_LABELS } from "@/server/booking/status";
 import { getGroupBookingForPrint } from "@/server/db/admin";
 import { getDb, isDbConfigured } from "@/server/db/client";
@@ -35,10 +35,7 @@ export default async function PrintContractInvoicePage({
   const departStr = formatDateOnly(booking.requestedDepartDate);
   const createdStr = formatDateOnly(booking.createdAt);
   const deadlines = computeContractDeadlines(departStr, createdStr);
-  const recommendedBuses = Math.max(
-    1,
-    Math.ceil(booking.participantCount / MAX_BUS_CAPACITY),
-  );
+  const recommendedFleet = resolveFleetRecommendation(booking.participantCount);
   const wheelchairFee = Math.max(
     0,
     booking.estimatedTotalPrice - booking.unitPrice * booking.participantCount,
@@ -190,8 +187,8 @@ export default async function PrintContractInvoicePage({
               <div className="flex justify-between gap-2 border-t border-line pt-1.5">
                 <dt className="text-muted">Total Peserta Rombongan:</dt>
                 <dd className="text-right font-bold text-ink">
-                  {booking.participantCount} Jamaah (Estimasi {recommendedBuses}{" "}
-                  Bus Pariwisata)
+                  {booking.participantCount} Jamaah (Estimasi{" "}
+                  {recommendedFleet.label})
                 </dd>
               </div>
               <div className="flex justify-between gap-2">

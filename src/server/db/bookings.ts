@@ -28,6 +28,7 @@ export type CreateBookingResult =
       summary: GroupBookingWhatsappSummary;
       deadlines: ContractDeadlines;
       recommendedBusCount: number;
+      recommendedFleetLabel: string;
     }
   | { ok: false; error: RuleError };
 
@@ -210,6 +211,7 @@ export async function createGroupBooking(
           elderlyCount: input.elderlyCount,
           wheelchairCount: input.wheelchairCount,
           wheelchairFee: pricing.wheelchairFee,
+          fleetLabel: pricing.fleet.label,
           unitPrice: pricing.unitPrice,
           estimatedTotalPrice: pricing.estimatedTotalPrice,
           estimatedDpAmount: pricing.estimatedDpAmount,
@@ -223,6 +225,7 @@ export async function createGroupBooking(
         },
         deadlines,
         recommendedBusCount: pricing.recommendedBusCount,
+        recommendedFleetLabel: pricing.fleet.label,
       };
     } catch (e) {
       if (e instanceof BookingRuleAbort) {
@@ -310,6 +313,7 @@ export function createFixtureGroupBooking(
       elderlyCount: input.elderlyCount,
       wheelchairCount: input.wheelchairCount,
       wheelchairFee: pricing.wheelchairFee,
+      fleetLabel: pricing.fleet.label,
       unitPrice: pricing.unitPrice,
       estimatedTotalPrice: pricing.estimatedTotalPrice,
       estimatedDpAmount: pricing.estimatedDpAmount,
@@ -322,5 +326,6 @@ export function createFixtureGroupBooking(
     },
     deadlines,
     recommendedBusCount: pricing.recommendedBusCount,
+    recommendedFleetLabel: pricing.fleet.label,
   };
 }

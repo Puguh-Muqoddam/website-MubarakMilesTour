@@ -52,7 +52,7 @@ describe("Simulasi konkurensi SELECT ... FOR UPDATE pada createGroupBooking", ()
           name: "Ziarah Wali Songo + Tour Wisata (3H2M)",
           priceNormalPerPax: 1_499_000,
           pricePromoPerPax: 1_399_000,
-          minParticipants: 20,
+          minParticipants: 14,
           maxParticipants: 45,
           isCustomAllowed: false,
           isActive: true,
@@ -154,7 +154,7 @@ describe("Simulasi konkurensi SELECT ... FOR UPDATE pada createGroupBooking", ()
           name: "Ziarah Wali Songo + Tour Wisata (3H2M)",
           priceNormalPerPax: 1_499_000,
           pricePromoPerPax: 1_399_000,
-          minParticipants: 20,
+          minParticipants: 14,
           maxParticipants: 45,
           isCustomAllowed: false,
           isActive: true,
@@ -183,7 +183,41 @@ describe("Simulasi konkurensi SELECT ... FOR UPDATE pada createGroupBooking", ()
     expect(res).toEqual({ ok: false, error: "SLOT_REQUIRED" });
   });
 
-  it("mengizinkan paket custom rombongan memilih tanggal keberangkatan tanpa slot terjadwal (maks 45 jamaah)", () => {
+  it("mengizinkan paket custom rombongan memilih tanggal keberangkatan tanpa slot terjadwal (min 14, maks 45 jamaah)", () => {
+    const min14 = createFixtureGroupBooking(
+      {
+        ...baseInput,
+        packageId: "pkg_custom_rombongan",
+        departureSlotId: undefined,
+        requestedDepartDate: "2027-03-15",
+        participantCount: 14,
+        wheelchairCount: 0,
+      },
+      NOW,
+    );
+    expect(min14.ok).toBe(true);
+    if (min14.ok) {
+      expect(min14.recommendedBusCount).toBe(1);
+      expect(min14.recommendedFleetLabel).toBe("1 Unit Toyota HiAce Premio");
+    }
+
+    const pax20 = createFixtureGroupBooking(
+      {
+        ...baseInput,
+        packageId: "pkg_custom_rombongan",
+        departureSlotId: undefined,
+        requestedDepartDate: "2027-03-15",
+        participantCount: 20,
+        wheelchairCount: 0,
+      },
+      NOW,
+    );
+    expect(pax20.ok).toBe(true);
+    if (pax20.ok) {
+      expect(pax20.recommendedBusCount).toBe(2);
+      expect(pax20.recommendedFleetLabel).toBe("2 Unit Toyota HiAce Premio");
+    }
+
     const res = createFixtureGroupBooking(
       {
         ...baseInput,
@@ -198,10 +232,23 @@ describe("Simulasi konkurensi SELECT ... FOR UPDATE pada createGroupBooking", ()
     expect(res.ok).toBe(true);
     if (res.ok) {
       expect(res.recommendedBusCount).toBe(1);
+      expect(res.recommendedFleetLabel).toBe("1 Unit Bus Pariwisata");
       expect(res.summary.wheelchairFee).toBe(62_500);
       expect(res.summary.estimatedTotalPrice).toBe(45 * 1_399_000 + 62_500);
       expect(res.summary.estimatedDpAmount).toBe(31_509_000);
     }
+
+    const underMin = createFixtureGroupBooking(
+      {
+        ...baseInput,
+        packageId: "pkg_custom_rombongan",
+        departureSlotId: undefined,
+        requestedDepartDate: "2027-03-15",
+        participantCount: 13,
+      },
+      NOW,
+    );
+    expect(underMin).toEqual({ ok: false, error: "PARTICIPANTS_OUT_OF_RANGE" });
 
     const overMax = createFixtureGroupBooking(
       {

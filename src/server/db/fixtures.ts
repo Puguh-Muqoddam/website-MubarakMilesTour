@@ -19,7 +19,7 @@ export const FIXTURE_PACKAGES: PublicPackage[] = [
     totalDestinations: 12,
     priceNormalPerPax: 1499000,
     pricePromoPerPax: 1399000,
-    minParticipants: 20,
+    minParticipants: 14,
     maxParticipants: 45,
     highlights: [
       "Makam Walisongo",
@@ -54,13 +54,13 @@ export const FIXTURE_PACKAGES: PublicPackage[] = [
     totalDestinations: 12,
     priceNormalPerPax: 1499000,
     pricePromoPerPax: 1399000,
-    minParticipants: 20,
+    minParticipants: 14,
     maxParticipants: 45,
     highlights: [
       "Jadwal Keberangkatan Bebas Pilih",
       "Titik Jemput Langsung di Lokasi Komunitas",
       "Rute & Destinasi Fleksibel Sesuai MOU",
-      "Eksklusif 1 Bus Rombongan (20–45 Jamaah)",
+      "Armada Menyesuaikan Jumlah Jamaah (14–45 Orang)",
     ],
     facilities: [
       "Hotel Bintang 3 Pilihan",
@@ -278,7 +278,7 @@ export const FIXTURE_FAQS: PublicFaq[] = [
     id: "faq_kapasitas",
     question: "Berapa jumlah jamaah dalam satu rombongan keberangkatan?",
     answer:
-      "Setiap keberangkatan dialokasikan untuk 1 armada bus pariwisata dengan kapasitas ideal 40 jamaah (rentang pemesanan minimal 20 dan maksimal 45 jamaah).",
+      "Rentang pemesanan minimal 14 dan maksimal 45 jamaah per rombongan dengan penyesuaian armada: 14 jamaah (1 Toyota HiAce Premio), 15–19 jamaah (1 Isuzu Elf Long), 20–28 jamaah (2 Toyota HiAce Premio), 29–39 jamaah (2 Isuzu Elf Long), dan 40–45 jamaah (1 Bus Pariwisata Eksekutif).",
   },
   {
     id: "faq_keamanan_bus",

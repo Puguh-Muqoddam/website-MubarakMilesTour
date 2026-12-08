@@ -193,6 +193,76 @@ export function computeDpAmount(totalPrice: number): number {
   return Math.min(totalPrice, roundedDp);
 }
 
+export type FleetVehicleType =
+  | "HIACE_PREMIO"
+  | "ELF_LONG"
+  | "BUS_PARIWISATA";
+
+export type FleetRecommendation = {
+  vehicleType: FleetVehicleType;
+  unitCount: number;
+  vehicleName: string;
+  label: string;
+};
+
+/**
+ * Menentukan jenis & jumlah armada otomatis berdasarkan jumlah jamaah:
+ * - <= 14 jamaah: 1 Unit Toyota HiAce Premio
+ * - 15–19 jamaah: 1 Unit Isuzu Elf Long
+ * - 20–28 jamaah: 2 Unit Toyota HiAce Premio
+ * - 29–39 jamaah: 2 Unit Isuzu Elf Long
+ * - >= 40 jamaah: Bus Pariwisata (1 unit per 45 kursi)
+ */
+export function resolveFleetRecommendation(
+  participantCount: number,
+): FleetRecommendation {
+  if (!Number.isSafeInteger(participantCount) || participantCount < 1) {
+    throw new Error("Jumlah peserta tidak valid");
+  }
+  if (participantCount <= 14) {
+    return {
+      vehicleType: "HIACE_PREMIO",
+      unitCount: 1,
+      vehicleName: "Toyota HiAce Premio",
+      label: "1 Unit Toyota HiAce Premio",
+    };
+  }
+  if (participantCount <= 19) {
+    return {
+      vehicleType: "ELF_LONG",
+      unitCount: 1,
+      vehicleName: "Isuzu Elf Long",
+      label: "1 Unit Isuzu Elf Long",
+    };
+  }
+  if (participantCount <= 28) {
+    return {
+      vehicleType: "HIACE_PREMIO",
+      unitCount: 2,
+      vehicleName: "Toyota HiAce Premio",
+      label: "2 Unit Toyota HiAce Premio",
+    };
+  }
+  if (participantCount <= 39) {
+    return {
+      vehicleType: "ELF_LONG",
+      unitCount: 2,
+      vehicleName: "Isuzu Elf Long",
+      label: "2 Unit Isuzu Elf Long",
+    };
+  }
+  const unitCount = Math.max(
+    1,
+    Math.ceil(participantCount / MAX_BUS_CAPACITY),
+  );
+  return {
+    vehicleType: "BUS_PARIWISATA",
+    unitCount,
+    vehicleName: "Bus Pariwisata",
+    label: `${unitCount} Unit Bus Pariwisata`,
+  };
+}
+
 export type GroupContractPricing = {
   unitPrice: number;
   baseTotalPrice: number;
@@ -203,9 +273,10 @@ export type GroupContractPricing = {
   estimatedDpAmount: number;
   estimatedRemainingAmount: number;
   recommendedBusCount: number;
+  fleet: FleetRecommendation;
 };
 
-/** Kalkulasi lengkap estimasi kontrak rombongan B2B (Total All-In, Tambahan Kursi Roda, DP 50%, Sisa Pelunasan, & Rekomendasi Bus). */
+/** Kalkulasi lengkap estimasi kontrak rombongan B2B (Total All-In, Tambahan Kursi Roda, DP 50%, Sisa Pelunasan, & Rekomendasi Armada). */
 export function computeGroupContractPricing(
   pkg: { priceNormalPerPax: number; pricePromoPerPax: number },
   participantCount: number,
@@ -217,10 +288,7 @@ export function computeGroupContractPricing(
   const estimatedTotalPrice = baseTotalPrice + wheelchairFee;
   const estimatedDpAmount = computeDpAmount(estimatedTotalPrice);
   const estimatedRemainingAmount = estimatedTotalPrice - estimatedDpAmount;
-  const recommendedBusCount = Math.max(
-    1,
-    Math.ceil(participantCount / MAX_BUS_CAPACITY),
-  );
+  const fleet = resolveFleetRecommendation(participantCount);
 
   return {
     unitPrice,
@@ -231,7 +299,8 @@ export function computeGroupContractPricing(
     estimatedTotalPrice,
     estimatedDpAmount,
     estimatedRemainingAmount,
-    recommendedBusCount,
+    recommendedBusCount: fleet.unitCount,
+    fleet,
   };
 }
 

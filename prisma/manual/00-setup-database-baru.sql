@@ -283,7 +283,7 @@ INSERT INTO "Package" (
   'Ziarah Wali Songo + Tour Wisata (12 Destinasi)',
   'Paket perjalanan ziarah Wali Songo dan wisata religi 3 Hari 2 Malam berkonsep All-In Zero-Cash Hassle khusus rombongan Majelis Taklim, Komunitas, Pesantren, dan Yayasan. Seluruh retribusi makam, konsumsi, hotel bintang 3, hingga perlengkapan ramah lansia sudah tercakup penuh.',
   3, 2, 12,
-  1499000, 1399000, 20, 45,
+  1499000, 1399000, 14, 45,
   ARRAY['Makam Walisongo','Masjid Agung Jawa Tengah','Kota Lama Semarang','Masjid Agung Demak'],
   ARRAY['Hotel Bintang 3 (2 Malam)','Konsumsi Prasmanan Halal 3x Sehari','Armada Bus AC Resmi SPIONAM & Lulus Uji BLUE','Pendampingan Muthawwif Profesional Bersanad','Travel Documentation (Foto & Video Rombongan)','Ziarah Handbook Cetak & Digital','Asuransi Perjalanan Mikro Syariah','Fasilitas Ramah Lansia (Tabung Oxycan & Opsi Kursi Roda)'],
   ARRAY['Lasnur Pallace Hotel Tegal (Bintang 3)','De La Charis Hotel Tuban (Bintang 3)'],
@@ -295,8 +295,8 @@ INSERT INTO "Package" (
   'Paket Custom Rombongan Majelis & Instansi',
   'Fleksibilitas penuh penentuan tanggal keberangkatan, titik penjemputan di Jawa Timur, serta penyesuaian titik destinasi ziarah sesuai kesepakatan MOU komunitas atau lembaga Anda.',
   3, 2, 12,
-  1499000, 1399000, 20, 45,
-  ARRAY['Jadwal Keberangkatan Bebas Pilih','Titik Jemput Langsung di Lokasi Komunitas','Rute & Destinasi Fleksibel Sesuai MOU','Eksklusif 1 Bus Rombongan (20–45 Jamaah)'],
+  1499000, 1399000, 14, 45,
+  ARRAY['Jadwal Keberangkatan Bebas Pilih','Titik Jemput Langsung di Lokasi Komunitas','Rute & Destinasi Fleksibel Sesuai MOU','Armada Menyesuaikan Jumlah Jamaah (14–45 Orang)'],
   ARRAY['Hotel Bintang 3 Pilihan','Konsumsi Halal 3x Sehari Ramah Lansia','Armada Bus AC Resmi SPIONAM & Ramp Check H-1','Muthawwif Profesional & Ziarah Handbook','Dokumentasi Eksklusif & LPJ Kegiatan','Asuransi Perjalanan Syariah','Oksigen Portabel (Oxycan) & Opsi Kursi Roda'],
   ARRAY['Lasnur Pallace Hotel Tegal / Setara','De La Charis Hotel Tuban / Setara'],
   true, 2, now()
@@ -330,7 +330,7 @@ INSERT INTO "Faq" ("id","question","answer","sortOrder","updatedAt") VALUES
 ('faq_all_in','Apa yang dimaksud dengan Paket All-In Zero-Cash Hassle?','Seluruh pos pengeluaran selama perjalanan (bus pariwisata AC resmi, hotel bintang 3 selama 2 malam, makan prasmanan halal 3x sehari, retribusi masuk makam, infaq resmi, shuttle lokal, tol, parkir, hingga tips kru) sudah tercakup dalam satu harga kontrak di awal. Jamaah dan pengurus majelis tidak lagi dibebani biaya operasional tambahan di perjalanan.',1,now()),
 ('faq_lansia','Fasilitas apa saja yang disiapkan khusus untuk jamaah lansia?','Kami menyediakan 2 tabung oksigen portabel (Oxycan), kotak P3K lengkap, menu konsumsi bergizi yang ramah jamaah lansia, serta pemilihan titik transit dan hotel bintang 3 dengan akses yang ramah lansia. Apabila rombongan membutuhkan kursi roda lipat tambahan, tersedia opsi tambahan sewa Rp62.500/unit selama perjalanan.',2,now()),
 ('faq_mou_dp','Bagaimana alur pemesanan dan pembayaran untuk rombongan Majelis Taklim?','Setelah mengisi form Permintaan Penawaran di website, tim kami akan menindaklanjuti via WhatsApp untuk penyusunan MOU di atas materai. Pembayaran dilakukan 2 tahap: Uang Muka (DP) minimal 50% paling lambat H-30 sebelum keberangkatan, dan pelunasan 50% paling lambat H-14 sebelum keberangkatan.',3,now()),
-('faq_kapasitas','Berapa jumlah jamaah dalam satu rombongan keberangkatan?','Setiap keberangkatan dialokasikan untuk 1 armada bus pariwisata dengan kapasitas ideal 40 jamaah (rentang pemesanan minimal 20 dan maksimal 45 jamaah).',4,now()),
+('faq_kapasitas','Berapa jumlah jamaah dalam satu rombongan keberangkatan?','Rentang pemesanan minimal 14 dan maksimal 45 jamaah per rombongan dengan penyesuaian armada: 14 jamaah (1 Toyota HiAce Premio), 15–19 jamaah (1 Isuzu Elf Long), 20–28 jamaah (2 Toyota HiAce Premio), 29–39 jamaah (2 Isuzu Elf Long), dan 40–45 jamaah (1 Bus Pariwisata Eksekutif).',4,now()),
 ('faq_keamanan_bus','Bagaimana standar keamanan armada bus yang digunakan?','Mubarak Miles Tour hanya bermitra dengan Perusahaan Otobus (PO) resmi yang terdaftar aktif di portal SPIONAM Kementerian Perhubungan dan memiliki Bukti Lulus Uji Elektronik (BLUE) aktif. Selain itu, tim operasional kami wajib melakukan Ramp Check fisik H-1 sebelum keberangkatan.',5,now()),
 ('faq_custom','Apakah tanggal keberangkatan dan titik penjemputan bisa menyesuaikan majelis kami?','Bisa. Selain jadwal reguler (seperti 1–3 Februari 2027), Anda dapat memilih Paket Custom Rombongan untuk menentukan tanggal keberangkatan sendiri serta titik penjemputan langsung di lokasi majelis/komunitas di Surabaya Raya maupun Jawa Timur.',6,now())
 ON CONFLICT ("id") DO NOTHING;

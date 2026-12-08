@@ -55,7 +55,7 @@ describe("Hardening SQL & Integritas Fixtures (Tahap 2)", () => {
     for (const pkg of FIXTURE_PACKAGES) {
       expect(pkg.pricePromoPerPax).toBeGreaterThan(0);
       expect(pkg.pricePromoPerPax).toBeLessThanOrEqual(pkg.priceNormalPerPax);
-      expect(pkg.minParticipants).toBe(20);
+      expect(pkg.minParticipants).toBe(14);
       expect(pkg.maxParticipants).toBe(45);
     }
 

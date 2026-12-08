@@ -31,6 +31,7 @@ export type GroupBookingWhatsappSummary = {
   elderlyCount: number;
   wheelchairCount: number;
   wheelchairFee?: number;
+  fleetLabel?: string;
   unitPrice: number;
   estimatedTotalPrice: number;
   estimatedDpAmount: number;
@@ -64,8 +65,13 @@ export function buildWhatsappMessage(s: GroupBookingWhatsappSummary): string {
     `Paket: ${s.packageName}`,
     `Jadwal Keberangkatan: ${scheduleInfo}`,
     `Jumlah Jamaah: ${s.participantCount} orang (Lansia: ${s.elderlyCount} orang, Kursi Roda: ${s.wheelchairCount} unit)`,
-    `Harga Satuan All-In: ${formatRupiah(s.unitPrice)} / jamaah`,
   ];
+
+  if (s.fleetLabel) {
+    lines.push(`Estimasi Armada: ${s.fleetLabel}`);
+  }
+
+  lines.push(`Harga Satuan All-In: ${formatRupiah(s.unitPrice)} / jamaah`);
 
   if (s.wheelchairCount > 0) {
     lines.push(
