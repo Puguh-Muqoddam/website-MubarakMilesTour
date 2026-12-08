@@ -59,7 +59,7 @@ describe("Hardening SQL & Integritas Fixtures (Tahap 2)", () => {
       expect(pkg.maxParticipants).toBe(45);
     }
 
-    expect(FIXTURE_DEPARTURE_SLOTS.length).toBeGreaterThanOrEqual(1);
+    expect(FIXTURE_DEPARTURE_SLOTS).toHaveLength(4);
     for (const slot of FIXTURE_DEPARTURE_SLOTS) {
       expect(slot.maxRombonganQuota).toBe(1);
     }

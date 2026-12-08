@@ -106,6 +106,32 @@ export const FIXTURE_DEPARTURE_SLOTS: PublicDepartureSlot[] = [
     isClosed: false,
     closedReason: null,
   },
+  {
+    id: "slot_2027_04_12",
+    packageId: "pkg_walisongo_3h2m",
+    departDate: "2027-04-12",
+    returnDate: "2027-04-14",
+    label: "Gelombang Ketiga: 12–14 April 2027",
+    maxRombonganQuota: 1,
+    bookedRombonganCount: 0,
+    remainingRombonganQuota: 1,
+    seatCapacityPerBus: 40,
+    isClosed: false,
+    closedReason: null,
+  },
+  {
+    id: "slot_2027_04_26",
+    packageId: "pkg_walisongo_3h2m",
+    departDate: "2027-04-26",
+    returnDate: "2027-04-28",
+    label: "Gelombang Keempat: 26–28 April 2027",
+    maxRombonganQuota: 1,
+    bookedRombonganCount: 0,
+    remainingRombonganQuota: 1,
+    seatCapacityPerBus: 40,
+    isClosed: false,
+    closedReason: null,
+  },
 ];
 
 export const FIXTURE_DESTINATIONS: PublicDestination[] = [

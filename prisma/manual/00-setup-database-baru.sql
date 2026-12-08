@@ -308,7 +308,9 @@ INSERT INTO "DepartureSlot" (
   "maxRombonganQuota","bookedRombonganCount","seatCapacityPerBus","sortOrder","updatedAt"
 ) VALUES
 ('slot_2027_02_01','pkg_walisongo_3h2m','2027-02-01','2027-02-03','Gelombang Perdana: 1–3 Februari 2027',1,0,40,1,now()),
-('slot_2027_02_15','pkg_walisongo_3h2m','2027-02-15','2027-02-17','Gelombang Kedua: 15–17 Februari 2027',1,0,40,2,now())
+('slot_2027_02_15','pkg_walisongo_3h2m','2027-02-15','2027-02-17','Gelombang Kedua: 15–17 Februari 2027',1,0,40,2,now()),
+('slot_2027_04_12','pkg_walisongo_3h2m','2027-04-12','2027-04-14','Gelombang Ketiga: 12–14 April 2027',1,0,40,3,now()),
+('slot_2027_04_26','pkg_walisongo_3h2m','2027-04-26','2027-04-28','Gelombang Keempat: 26–28 April 2027',1,0,40,4,now())
 ON CONFLICT ("id") DO NOTHING;
 
 INSERT INTO "Destination" ("id","slug","name","city","category","description","lat","lng","imageUrl","sortOrder","updatedAt") VALUES

@@ -44,7 +44,7 @@ npm run db:seed      # jalankan seed data idempoten ke database
 ├── colpal.md                  # Panduan palet warna resmi & tipografi Mubarak Miles Tour
 ├── implementation_plan.md     # Rencana implementasi teknis website (Tahap 1 s.d. Tahap 7)
 ├── implementationplan.md      # Rencana implementasi Laporan Akhir PPBI (BAB I s.d. BAB XI + Lampiran untuk .docx)
-├── Kerjaan/                   # Dokumen referensi PDF laporan PPBI, implementationplan.md, & hasil akhir LAPORAN AKHIR_MUBARAK MILES TOUR_TJUAN GROUP (26).docx
+├── Kerjaan/                   # Dokumen referensi PDF laporan PPBI, implementationplan.md, LAPORAN AKHIR_MUBARAK MILES TOUR_TJUAN GROUP (26).docx, & SKRIP PITCHING PPBI_MUBARAK MILES TOUR_TJUAN GROUP (26).docx
 ├── progres.md                 # Catatan progres pengerjaan per sesi
 ├── README.md                  # Dokumentasi dan peta struktur proyek
 ├── next.config.ts             # Security headers (CSP) & konfigurasi OpenNext
@@ -53,11 +53,12 @@ npm run db:seed      # jalankan seed data idempoten ke database
 ├── prisma.config.ts           # Konfigurasi CLI Prisma 7
 ├── prisma/
 │   ├── schema.prisma          # Skema database PostgreSQL (Prisma 7, compiler small)
-│   ├── seed.ts                # Seed idempoten (2 paket, 2 slot, 12 destinasi, 6 FAQ)
+│   ├── seed.ts                # Seed idempoten (2 paket, 4 slot, 12 destinasi, 6 FAQ)
 │   └── manual/
 │       ├── 00-setup-database-baru.sql # Skrip SQL lengkap: DDL, CHECK, RLS Zero-Trust, & seed
 │       ├── 01-update-kuota-dan-kursi-roda.sql # Migrasi kuota 1 bus, maks 45 jamaah, & constraint kursi roda Rp62.500
-│       └── 02-update-minimal-14-dan-armada.sql # Migrasi batas minimal 14 jamaah & FAQ pemetaan armada HiAce/Elf/Bus
+│       ├── 02-update-minimal-14-dan-armada.sql # Migrasi batas minimal 14 jamaah & FAQ pemetaan armada HiAce/Elf/Bus
+│       └── 03-tambah-gelombang-april-2027.sql # Migrasi penambahan Gelombang 3 & 4 (April 2027 pekan ke-2 & ke-4)
 ├── public/
 │   └── images/
 │       ├── logo.png           # Logo resmi Mubarak Miles Tour

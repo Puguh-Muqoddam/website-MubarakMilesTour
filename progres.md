@@ -1,10 +1,17 @@
 # Progres — Website Mubarak Miles Tour
 
 ## Status saat ini
-Tahap: 7 (Hardening Keamanan, SEO JSON-LD, Sitemap/Robots, & Panduan Deployment Cloudflare Workers) — **SELESAI (Tahap 1 s.d. Tahap 7 Tuntas)** + **Laporan Akhir PPBI Lengkap (`.docx`) Selesai** | Terakhir diperbarui: 2026-12-08
+Tahap: 7 (Hardening Keamanan, SEO JSON-LD, Sitemap/Robots, & Panduan Deployment Cloudflare Workers) — **SELESAI (Tahap 1 s.d. Tahap 7 Tuntas)** + **Laporan Akhir PPBI (`.docx`) & Skrip Video Pitching PPBI (`.docx`) Selesai** | Terakhir diperbarui: 2026-12-08
 Seluruh tahapan pembangunan Website Mubarak Miles Tour (Tahap 1 s.d. Tahap 7) telah selesai dikerjakan dan diverifikasi menggunakan TypeScript (`strict`), ESLint, Vitest, serta `next build`. Rencana implementasi (`Kerjaan/implementationplan.md`) dan dokumen final Microsoft Word (`Kerjaan/LAPORAN AKHIR_MUBARAK MILES TOUR_TJUAN GROUP (26).docx`) lengkap dari BAB I s.d. BAB XI, Daftar Pustaka, serta Lampiran 1–7 telah selesai dibuat dan diverifikasi.
 
 ## Selesai
+- [x] 2026-12-08 — **Penambahan Gelombang Ke-3 & Ke-4 (April 2027 Pekan ke-2 & ke-4)**:
+  - Menambahkan 2 jadwal keberangkatan baru pada paket utama (`pkg_walisongo_3h2m`) sehingga total terdapat 4 gelombang dengan kuota 1 armada per gelombang: `Gelombang Ketiga: 12–14 April 2027` (`slot_2027_04_12`) dan `Gelombang Keempat: 26–28 April 2027` (`slot_2027_04_26`).
+  - Memperbarui `src/server/db/fixtures.ts`, `prisma/manual/00-setup-database-baru.sql`, `src/server/db/schema-security.test.ts`, `README.md`, dan membuat skrip migrasi `prisma/manual/03-tambah-gelombang-april-2027.sql`.
+- [x] 2026-12-08 — **Penyusunan Skrip Video Pitching PPBI UAS 2025/2026 (`Kerjaan/SKRIP PITCHING PPBI_MUBARAK MILES TOUR_TJUAN GROUP (26).docx`)**:
+  - Membaca dan mengekstrak seluruh 13 slide *PPT Pitching MMT* dari Canva (`canva.link/nxbl0fela7tvfp6`), termasuk tangkapan layar testimoni WhatsApp, analitik TikTok/Instagram, foto dokumentasi uji jual Ziarah Wali Limo, dan tabel kebutuhan pendanaan.
+  - Memetakan seluruh 13 slide ke 10 bagian wajib *Pedoman Pitching PPBI UAS 2025/2026* dalam satu dokumen Word siap baca (683 kata lisan, target durasi **4 menit 53 detik** @ ~140 kata/menit — tepat di zona ideal 3–5 menit).
+  - Menyertakan tabel rundown & pembagian 7 pembicara C-Level, kartu naskah teleprompter per slide (dengan arahan visual/gestur/properti demo fisik), matriks checklist kepatuhan 10/10, serta catatan sinkronisasi slide sebelum rekaman.
 - [x] 2026-12-08 — **Batas Minimal 14 Jamaah & Pemetaan Armada Dinamis (HiAce Premio / Elf Long / Bus)**:
   - Menurunkan batas minimal peserta dari 20 menjadi **14 jamaah** (`MIN_PARTICIPANTS_DEFAULT = 14`, rentang 14–45 jamaah) di `config.ts`, `fixtures.ts`, `BookingForm.tsx`, `Packages.tsx`, `Footer.tsx`, dan skrip SQL (`00-setup-database-baru.sql` & `02-update-minimal-14-dan-armada.sql`).
   - Menambahkan fungsi `resolveFleetRecommendation()` di `src/server/booking/rules.ts` dengan skema efisien 1 armada di semua rentang agar selalu di bawah/sesuai anggaran RAB Fix: `14` → 1 Toyota HiAce Premio, `15–19` → 1 Isuzu Elf Long, `20–29` → 1 Medium Bus, `30–45` → 1 Bus Pariwisata.
