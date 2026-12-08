@@ -196,6 +196,7 @@ export function computeDpAmount(totalPrice: number): number {
 export type FleetVehicleType =
   | "HIACE_PREMIO"
   | "ELF_LONG"
+  | "MEDIUM_BUS"
   | "BUS_PARIWISATA";
 
 export type FleetRecommendation = {
@@ -206,12 +207,11 @@ export type FleetRecommendation = {
 };
 
 /**
- * Menentukan jenis & jumlah armada otomatis berdasarkan jumlah jamaah:
+ * Menentukan jenis & jumlah armada otomatis berdasarkan jumlah jamaah (selalu 1 armada di rentang 14–45):
  * - <= 14 jamaah: 1 Unit Toyota HiAce Premio
  * - 15–19 jamaah: 1 Unit Isuzu Elf Long
- * - 20–28 jamaah: 2 Unit Toyota HiAce Premio
- * - 29–39 jamaah: 2 Unit Isuzu Elf Long
- * - >= 40 jamaah: Bus Pariwisata (1 unit per 45 kursi)
+ * - 20–29 jamaah: 1 Unit Medium Bus
+ * - >= 30 jamaah: Bus Pariwisata (1 unit per 45 kursi)
  */
 export function resolveFleetRecommendation(
   participantCount: number,
@@ -235,20 +235,12 @@ export function resolveFleetRecommendation(
       label: "1 Unit Isuzu Elf Long",
     };
   }
-  if (participantCount <= 28) {
+  if (participantCount <= 29) {
     return {
-      vehicleType: "HIACE_PREMIO",
-      unitCount: 2,
-      vehicleName: "Toyota HiAce Premio",
-      label: "2 Unit Toyota HiAce Premio",
-    };
-  }
-  if (participantCount <= 39) {
-    return {
-      vehicleType: "ELF_LONG",
-      unitCount: 2,
-      vehicleName: "Isuzu Elf Long",
-      label: "2 Unit Isuzu Elf Long",
+      vehicleType: "MEDIUM_BUS",
+      unitCount: 1,
+      vehicleName: "Medium Bus",
+      label: "1 Unit Medium Bus",
     };
   }
   const unitCount = Math.max(

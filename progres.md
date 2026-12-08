@@ -7,7 +7,7 @@ Seluruh tahapan pembangunan Website Mubarak Miles Tour (Tahap 1 s.d. Tahap 7) te
 ## Selesai
 - [x] 2026-12-08 — **Batas Minimal 14 Jamaah & Pemetaan Armada Dinamis (HiAce Premio / Elf Long / Bus)**:
   - Menurunkan batas minimal peserta dari 20 menjadi **14 jamaah** (`MIN_PARTICIPANTS_DEFAULT = 14`, rentang 14–45 jamaah) di `config.ts`, `fixtures.ts`, `BookingForm.tsx`, `Packages.tsx`, `Footer.tsx`, dan skrip SQL (`00-setup-database-baru.sql` & `02-update-minimal-14-dan-armada.sql`).
-  - Menambahkan fungsi `resolveFleetRecommendation()` di `src/server/booking/rules.ts` yang otomatis memilih armada: `14` → 1 Toyota HiAce Premio, `15–19` → 1 Isuzu Elf Long, `20–28` → 2 Toyota HiAce Premio, `29–39` → 2 Isuzu Elf Long, `40–45` → 1 Bus Pariwisata.
+  - Menambahkan fungsi `resolveFleetRecommendation()` di `src/server/booking/rules.ts` dengan skema efisien 1 armada di semua rentang agar selalu di bawah/sesuai anggaran RAB Fix: `14` → 1 Toyota HiAce Premio, `15–19` → 1 Isuzu Elf Long, `20–29` → 1 Medium Bus, `30–45` → 1 Bus Pariwisata.
   - Menampilkan rekomendasi jenis & jumlah armada secara live di `BookingForm.tsx`, `SuccessDetails.tsx`, pesan WhatsApp (`whatsapp.ts`), dan lampiran cetak MOU (`cetak/page.tsx`).
 - [x] 2026-11-19 — **Sinkronisasi Penuh Laporan Akhir `.docx` dengan RAB FIX 28 Komponen (`Kerjaan/LAPORAN AKHIR_MUBARAK MILES TOUR_TJUAN GROUP (26)_RAB FIX.docx`)**:
   - Memperbarui seluruh angka HPP, Laba Bersih, Neraca Proforma, Kelayakan Investasi, Arus Kas Modal Kerja, grafik 300 DPI (`chart_sales_multiyear.png` & `chart_bep_analysis.png`), serta daftar nama vendor riil (*Sengkelat Kitchen, RM Kurnia, Dapur Laluna, Asuransi Zurich, Ayam Panggang Pakis, RM Kalijaga, Catering Bendinten, Candra Katering, Hotel De La Charis, Hotel Las Nur*).

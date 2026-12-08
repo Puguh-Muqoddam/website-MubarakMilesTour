@@ -523,10 +523,9 @@ export function BookingForm({
           </h4>
           <p className="mt-0.5 text-xs text-muted">
             Rentang pemesanan 14–45 jamaah (14: 1 Toyota HiAce Premio · 15–19: 1
-            Isuzu Elf Long · 20–28: 2 Toyota HiAce Premio · 29–39: 2 Isuzu Elf
-            Long · 40–45: 1 Bus Pariwisata). Tersedia 2 tabung oksigen Oxycan,
-            dan opsi tambahan kursi roda lipat dikenakan Rp62.500/unit (normal
-            0).
+            Isuzu Elf Long · 20–29: 1 Medium Bus · 30–45: 1 Bus Pariwisata).
+            Tersedia 2 tabung oksigen Oxycan, dan opsi tambahan kursi roda
+            lipat dikenakan Rp62.500/unit (normal 0).
           </p>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-3">

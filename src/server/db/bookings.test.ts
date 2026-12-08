@@ -214,8 +214,25 @@ describe("Simulasi konkurensi SELECT ... FOR UPDATE pada createGroupBooking", ()
     );
     expect(pax20.ok).toBe(true);
     if (pax20.ok) {
-      expect(pax20.recommendedBusCount).toBe(2);
-      expect(pax20.recommendedFleetLabel).toBe("2 Unit Toyota HiAce Premio");
+      expect(pax20.recommendedBusCount).toBe(1);
+      expect(pax20.recommendedFleetLabel).toBe("1 Unit Medium Bus");
+    }
+
+    const pax30 = createFixtureGroupBooking(
+      {
+        ...baseInput,
+        packageId: "pkg_custom_rombongan",
+        departureSlotId: undefined,
+        requestedDepartDate: "2027-03-15",
+        participantCount: 30,
+        wheelchairCount: 0,
+      },
+      NOW,
+    );
+    expect(pax30.ok).toBe(true);
+    if (pax30.ok) {
+      expect(pax30.recommendedBusCount).toBe(1);
+      expect(pax30.recommendedFleetLabel).toBe("1 Unit Bus Pariwisata");
     }
 
     const res = createFixtureGroupBooking(

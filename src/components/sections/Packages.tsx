@@ -233,8 +233,9 @@ export function Packages({
                           Tanggal keberangkatan dan titik penjemputan ditentukan
                           sepenuhnya oleh kesepakatan MOU pengurus
                           majelis/instansi Anda (armada HiAce Premio / Elf Long
-                          / Bus sesuai jumlah peserta · {pkg.minParticipants}–
-                          {pkg.maxParticipants} jamaah · minimal H-14).
+                          / Medium Bus / Bus sesuai jumlah peserta ·{" "}
+                          {pkg.minParticipants}–{pkg.maxParticipants} jamaah ·
+                          minimal H-14).
                         </p>
                       )}
                     </div>

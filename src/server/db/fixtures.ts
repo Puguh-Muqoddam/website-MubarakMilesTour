@@ -278,7 +278,7 @@ export const FIXTURE_FAQS: PublicFaq[] = [
     id: "faq_kapasitas",
     question: "Berapa jumlah jamaah dalam satu rombongan keberangkatan?",
     answer:
-      "Rentang pemesanan minimal 14 dan maksimal 45 jamaah per rombongan dengan penyesuaian armada: 14 jamaah (1 Toyota HiAce Premio), 15–19 jamaah (1 Isuzu Elf Long), 20–28 jamaah (2 Toyota HiAce Premio), 29–39 jamaah (2 Isuzu Elf Long), dan 40–45 jamaah (1 Bus Pariwisata Eksekutif).",
+      "Rentang pemesanan minimal 14 dan maksimal 45 jamaah per rombongan dengan 1 armada menyesuaikan jumlah peserta: 14 jamaah (1 Toyota HiAce Premio), 15–19 jamaah (1 Isuzu Elf Long), 20–29 jamaah (1 Medium Bus), dan 30–45 jamaah (1 Bus Pariwisata Eksekutif).",
   },
   {
     id: "faq_keamanan_bus",

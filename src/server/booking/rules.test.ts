@@ -224,25 +224,19 @@ describe("validateParticipantsAndSpecialNeeds & perhitungan kontrak B2B", () => 
     expect(resolveFleetRecommendation(15).label).toBe("1 Unit Isuzu Elf Long");
     expect(resolveFleetRecommendation(19).label).toBe("1 Unit Isuzu Elf Long");
     expect(resolveFleetRecommendation(20)).toEqual({
-      vehicleType: "HIACE_PREMIO",
-      unitCount: 2,
-      vehicleName: "Toyota HiAce Premio",
-      label: "2 Unit Toyota HiAce Premio",
+      vehicleType: "MEDIUM_BUS",
+      unitCount: 1,
+      vehicleName: "Medium Bus",
+      label: "1 Unit Medium Bus",
     });
-    expect(resolveFleetRecommendation(28).label).toBe("2 Unit Toyota HiAce Premio");
-    expect(resolveFleetRecommendation(29)).toEqual({
-      vehicleType: "ELF_LONG",
-      unitCount: 2,
-      vehicleName: "Isuzu Elf Long",
-      label: "2 Unit Isuzu Elf Long",
-    });
-    expect(resolveFleetRecommendation(39).label).toBe("2 Unit Isuzu Elf Long");
-    expect(resolveFleetRecommendation(40)).toEqual({
+    expect(resolveFleetRecommendation(29).label).toBe("1 Unit Medium Bus");
+    expect(resolveFleetRecommendation(30)).toEqual({
       vehicleType: "BUS_PARIWISATA",
       unitCount: 1,
       vehicleName: "Bus Pariwisata",
       label: "1 Unit Bus Pariwisata",
     });
+    expect(resolveFleetRecommendation(40).label).toBe("1 Unit Bus Pariwisata");
     expect(resolveFleetRecommendation(45).label).toBe("1 Unit Bus Pariwisata");
   });
 
@@ -280,8 +274,8 @@ describe("validateParticipantsAndSpecialNeeds & perhitungan kontrak B2B", () => 
     );
 
     const twoWheelchairs = computeGroupContractPricing(pkgReguler, 20, 2);
-    expect(twoWheelchairs.fleet.label).toBe("2 Unit Toyota HiAce Premio");
-    expect(twoWheelchairs.recommendedBusCount).toBe(2);
+    expect(twoWheelchairs.fleet.label).toBe("1 Unit Medium Bus");
+    expect(twoWheelchairs.recommendedBusCount).toBe(1);
     expect(twoWheelchairs.wheelchairFee).toBe(125_000);
     expect(twoWheelchairs.estimatedTotalPrice).toBe(1_399_000 * 20 + 125_000);
   });
